@@ -813,6 +813,25 @@
         const nPonto = new URLSearchParams(location.search).get("ponto");
         const ponto = PONTOS[nPonto] || null;
 
+        
+        // ---- REGISTRO DE REPRODUÇÕES NO GA4 ----
+          const origemAcesso = nPonto ? 'qrcode' : 'botao_escute';
+          let inicioRegistrado = false;
+          
+          audio.addEventListener('playing', () => {
+              if (inicioRegistrado) return;
+          
+              inicioRegistrado = true;
+          
+              gtag('event', 'play_audio', {
+                  origem_acesso: origemAcesso
+              });
+          });
+          
+          audio.addEventListener('ended', () => {
+              inicioRegistrado = false;
+          });
+ 
         // ---- WAVEFORM REAL (a partir do peaks.json) ----
         let picos = null;
         const canvasesOnda = [document.getElementById("ondaPc"), document.getElementById("ondaMob")];
